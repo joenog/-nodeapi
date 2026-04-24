@@ -7,6 +7,7 @@ export interface IGetUsersRepository {
 }
 
 // Controller interface for handling the get users request
+// recebe uma resposta HTTP contendo um array de usuários ou um erro
 export interface IGetUsersController {
   handle(): Promise<HttpResponse<User[]>>;
 }
