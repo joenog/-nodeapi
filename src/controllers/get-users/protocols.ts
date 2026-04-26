@@ -1,5 +1,5 @@
-import { User } from '../../models/user';
-import { HttpResponse } from '../protocols';
+import { User } from "../../models/user";
+import { HttpResponse } from "../protocols";
 
 // Repository interface for fetching users from the data source
 export interface IGetUsersRepository {

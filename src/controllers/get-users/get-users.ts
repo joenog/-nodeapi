@@ -1,9 +1,9 @@
-import { IGetUsersController, IGetUsersRepository } from './protocols';
+import { IGetUsersController, IGetUsersRepository } from "./protocols";
 
 export class GetUsersController implements IGetUsersController {
   // Injeção de dependência do repositório
   constructor(private readonly getUsersRepository: IGetUsersRepository) {}
-  
+
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   async handle(): Promise<any> {
     try {
@@ -12,15 +12,15 @@ export class GetUsersController implements IGetUsersController {
       return {
         statusCode: 200,
         body: users,
-      }
+      };
     } catch (error) {
       return {
         statusCode: 500,
-        body: { 
-          message: 'Internal server error',
-          error: error instanceof Error ? error.message : error 
+        body: {
+          message: "Internal server error",
+          error: error instanceof Error ? error.message : error,
         },
-      }
+      };
     }
   }
-} 
+}
