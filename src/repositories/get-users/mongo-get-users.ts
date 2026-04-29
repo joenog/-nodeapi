@@ -5,11 +5,13 @@ import { User } from "../../models/user";
 export class MongoGetUsersRepository implements IGetUsersRepository {
   async getUsers(): Promise<User[]> {
     const users = await MongoClient.db
-      .collection<Omit <User, 'id'>>('users') // omitir o campo 'id' do tipo User, pq o MongoDB usa '_id' como id
+      .collection<Omit<User, "id">>("users") // omitir o campo 'id' do tipo User, pq o MongoDB usa '_id' como id
       .find({})
       .toArray(); // Substitua "users" pelo nome da sua coleção de usuários
 
-    return users.map(({ _id, ...rest}) => 
-      ({ ...rest, id: _id.toHexString() })); // Converte o campo '_id' do MongoDB para 'id' e retorna os usuários como um array de User
+    return users.map(({ _id, ...rest }) => ({
+      ...rest,
+      id: _id.toHexString(),
+    })); // Converte o campo '_id' do MongoDB para 'id' e retorna os usuários como um array de User
   }
 }
