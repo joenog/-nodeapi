@@ -1,4 +1,12 @@
 import { User } from "../../models/user";
+import { HttpRequest, HttpResponse } from "../protocols";
+
+export interface ICreateUserController {
+  handle(
+    HttpRequest: HttpRequest<CreateUserParams>,
+  ): Promise<HttpResponse<User>>;
+}
+
 // Define the parameters required to create a user
 export interface CreateUserParams {
   firstName: string;

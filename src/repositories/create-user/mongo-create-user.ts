@@ -5,13 +5,13 @@ import {
 } from "../../controllers/cretae-user/protocols";
 import { User } from "../../models/user";
 
-export class MongoCreateUser implements ICreateUserRepository {
+export class MongoCreateUserRepository implements ICreateUserRepository {
   async create(params: CreateUserParams): Promise<User> {
     // Insert the new user into the MongoDB collection
     const { insertedId } = await MongoClient.db
       .collection("users")
       .insertOne(params);
-      
+
     // Retrieve the newly created user using the inserted ID
     const user = await MongoClient.db
       .collection<Omit<User, "id">>("users")

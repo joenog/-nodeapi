@@ -2,4 +2,11 @@
 export interface HttpResponse<T> {
   statusCode: number;
   body: T | string;
+  message?: string;
+}
+
+export interface HttpRequest<B> {
+  body?: B;
+  params?: Record<string, unknown>;
+  headers?: Record<string, unknown>;
 }

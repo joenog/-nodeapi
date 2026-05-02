@@ -6,6 +6,7 @@ export class GetUsersController implements IGetUsersController {
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   async handle(): Promise<any> {
+    // Implementação do método handle para obter os usuários
     try {
       const users = await this.getUsersRepository.getUsers();
 

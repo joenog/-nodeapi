@@ -1,13 +1,12 @@
 import { User } from "../../models/user";
 import { HttpResponse } from "../protocols";
 
-// Repository interface for fetching users from the data source
+// define a method getUsers that returns a promise of an array of User
 export interface IGetUsersRepository {
   getUsers(): Promise<User[]>;
 }
 
-// Controller interface for handling the get users request
-// recebe uma resposta HTTP contendo um array de usuários ou um erro
+// define a method handle that returns a promise of HttpResponse containing an array of User
 export interface IGetUsersController {
   handle(): Promise<HttpResponse<User[]>>;
 }
