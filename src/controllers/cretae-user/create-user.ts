@@ -19,10 +19,11 @@ export class CreateUserController implements ICreateUserController {
       for (const field of requiredFields) {
         if (!httpRequest?.body?.[field as keyof CreateUserParams]?.length) {
           return {
-          statusCode: 400,
-          body: "Filds " + field + " is required",
-        };
-      }}
+            statusCode: 400,
+            body: "Filds " + field + " is required",
+          };
+        }
+      }
 
       // validar email
       const emailIsValid = validator.isEmail(httpRequest.body!.email);

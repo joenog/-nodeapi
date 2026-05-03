@@ -9,7 +9,7 @@ import { CreateUserController } from "./controllers/cretae-user/create-user";
 const main = async () => {
   config(); // Carrega as variáveis .env
   const app = express(); // Cria uma instância do Express para configurar o servidor
-  app.use(express.json()) // Middleware para parsear JSON no corpo das requisições
+  app.use(express.json()); // Middleware para parsear JSON no corpo das requisições
 
   await MongoClient.connect(); // Conecta ao banco de dados MongoDB antes de iniciar o servidor
 
@@ -27,12 +27,16 @@ const main = async () => {
   app.post("/users", async (req, res) => {
     const mongoCreateUserRepository = new MongoCreateUserRepository(); // Criação do repositório para criar um usuário
 
-    const createUserController = new CreateUserController(mongoCreateUserRepository); // Injeção de dependência do repositório no controlador
+    const createUserController = new CreateUserController(
+      mongoCreateUserRepository,
+    ); // Injeção de dependência do repositório no controlador
 
-    const { statusCode, body } = await createUserController.handle( { body: req.body }); // Chama o método handle do controlador para criar um usuário
+    const { statusCode, body } = await createUserController.handle({
+      body: req.body,
+    }); // Chama o método handle do controlador para criar um usuário
 
     return res.status(statusCode).send(body); // Envia a resposta com o status code e o corpo retornados pelo controlador
-  })
+  });
 
   const port = process.env.PORT || 8080;
 
