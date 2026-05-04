@@ -5,6 +5,8 @@ import { MongoGetUsersRepository } from "./repositories/get-users/mongo-get-user
 import { MongoClient } from "./database/mongo";
 import { MongoCreateUserRepository } from "./repositories/create-user/mongo-create-user";
 import { CreateUserController } from "./controllers/cretae-user/create-user";
+import { MongoUpdateUserRepository } from "./repositories/update-user/mongo-update-user";
+import { UpdateUserController } from "./controllers/update-user/update-user";
 
 const main = async () => {
   config(); // Carrega as variáveis .env
@@ -36,6 +38,20 @@ const main = async () => {
     }); // Chama o método handle do controlador para criar um usuário
 
     return res.status(statusCode).send(body); // Envia a resposta com o status code e o corpo retornados pelo controlador
+  });
+
+  app.patch("/users/:id", async (req, res) => {
+    const mongoUpdateUserRepository = new MongoUpdateUserRepository(); // Criação do repositório para atualizar um usuário
+    const updateUserController = new UpdateUserController(
+      mongoUpdateUserRepository,
+    ); // Injeção de dependência do repositório no controlador
+
+    const { statusCode, body } = await updateUserController.handle({
+      params: req.params,
+      body: req.body,
+    });
+
+    return res.status(statusCode).send(body);
   });
 
   const port = process.env.PORT || 8080;
