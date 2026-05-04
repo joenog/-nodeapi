@@ -7,6 +7,8 @@ import { MongoCreateUserRepository } from "./repositories/create-user/mongo-crea
 import { CreateUserController } from "./controllers/cretae-user/create-user";
 import { MongoUpdateUserRepository } from "./repositories/update-user/mongo-update-user";
 import { UpdateUserController } from "./controllers/update-user/update-user";
+import { MongoDeleteUserRepository } from "./repositories/delete-user/mongo-delete-user";
+import { DeleteUserController } from "./controllers/delete-user/delete-user";
 
 const main = async () => {
   config(); // Carrega as variáveis .env
@@ -53,6 +55,15 @@ const main = async () => {
 
     return res.status(statusCode).send(body);
   });
+
+  app.delete("/users/:id", async (req, res) => {
+    const mongoDeleteUserRepository = new MongoDeleteUserRepository(); // Criação do repositório para deletar um usuário
+    const deleteUserController = new DeleteUserController(mongoDeleteUserRepository); // Injeção de dependência do repositório no controlador
+
+    const { statusCode, body } = await deleteUserController.handle({ params: req.params }); 
+
+    return res.status(statusCode).send(body);
+  })
 
   const port = process.env.PORT || 8080;
 
