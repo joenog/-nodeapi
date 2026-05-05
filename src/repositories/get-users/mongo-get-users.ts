@@ -1,11 +1,12 @@
 import { IGetUsersRepository } from "../../controllers/get-users/protocols";
 import { MongoClient } from "../../database/mongo";
 import { User } from "../../models/user";
+import { MongoUser } from "../mongo-protocols";
 
 export class MongoGetUsersRepository implements IGetUsersRepository {
   async getUsers(): Promise<User[]> {
     const users = await MongoClient.db
-      .collection<Omit<User, "id">>("users") // omitir o campo 'id' do tipo User, pq o MongoDB usa '_id' como id
+      .collection<MongoUser>("users") // omitir o campo 'id' do tipo User, pq o MongoDB usa '_id' como id
       .find({})
       .toArray(); // Substitua "users" pelo nome da sua coleção de usuários
 

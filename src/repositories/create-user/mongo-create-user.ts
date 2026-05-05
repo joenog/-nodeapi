@@ -4,6 +4,7 @@ import {
   ICreateUserRepository,
 } from "../../controllers/create-user/protocols";
 import { User } from "../../models/user";
+import { MongoUser } from "../mongo-protocols";
 
 export class MongoCreateUserRepository implements ICreateUserRepository {
   async create(params: CreateUserParams): Promise<User> {
@@ -14,7 +15,7 @@ export class MongoCreateUserRepository implements ICreateUserRepository {
 
     // Retrieve the newly created user using the inserted ID
     const user = await MongoClient.db
-      .collection<Omit<User, "id">>("users")
+      .collection<MongoUser>("users")
       .findOne({ _id: insertedId });
 
     if (!user) {
