@@ -1,7 +1,7 @@
 // This file defines the interfaces for HTTP requests and responses used in the controllers.
 export interface HttpResponse<T> {
   statusCode: number;
-  body: T | string;
+  body: T;
   message?: string;
 }
 

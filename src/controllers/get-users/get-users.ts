@@ -1,28 +1,20 @@
-import { IController } from "../protocols";
+/* eslint-disable @typescript-eslint/no-unused-vars */
+import { ok, serverError } from "../helpers";
+import { HttpResponse, IController } from "../protocols";
 import { IGetUsersRepository } from "./protocols";
+import { User } from "../../models/user";
 
 export class GetUsersController implements IController {
   // Injeção de dependência do repositório
   constructor(private readonly getUsersRepository: IGetUsersRepository) {}
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  async handle(): Promise<any> {
+  async handle(): Promise<HttpResponse<User[] | string>> {
     // Implementação do método handle para obter os usuários
     try {
       const users = await this.getUsersRepository.getUsers();
-
-      return {
-        statusCode: 200,
-        body: users,
-      };
+      return ok<User[]>(users);
     } catch (error) {
-      return {
-        statusCode: 500,
-        body: {
-          message: "Internal server error",
-          error: error instanceof Error ? error.message : error,
-        },
-      };
+      return serverError();
     }
   }
 }
