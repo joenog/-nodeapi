@@ -10,3 +10,6 @@ export interface HttpRequest<B> {
   params?: Record<string, unknown>;
   headers?: Record<string, unknown>;
 }
+export interface IController {
+  handle(httpRequest: HttpRequest<unknown>): Promise<HttpResponse<unknown>>;
+}

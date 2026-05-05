@@ -2,7 +2,7 @@ import { MongoClient } from "../../database/mongo";
 import {
   CreateUserParams,
   ICreateUserRepository,
-} from "../../controllers/cretae-user/protocols";
+} from "../../controllers/create-user/protocols";
 import { User } from "../../models/user";
 
 export class MongoCreateUserRepository implements ICreateUserRepository {

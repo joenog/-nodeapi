@@ -4,7 +4,7 @@ import { GetUsersController } from "./controllers/get-users/get-users";
 import { MongoGetUsersRepository } from "./repositories/get-users/mongo-get-users";
 import { MongoClient } from "./database/mongo";
 import { MongoCreateUserRepository } from "./repositories/create-user/mongo-create-user";
-import { CreateUserController } from "./controllers/cretae-user/create-user";
+import { CreateUserController } from "./controllers/create-user/create-user";
 import { MongoUpdateUserRepository } from "./repositories/update-user/mongo-update-user";
 import { UpdateUserController } from "./controllers/update-user/update-user";
 import { MongoDeleteUserRepository } from "./repositories/delete-user/mongo-delete-user";
@@ -25,7 +25,7 @@ const main = async () => {
 
     const { statusCode, body } = await getUsersController.handle(); // Chama o método handle do controlador para obter os usuários e aguarda a resposta
 
-    return res.status(statusCode).send(body);
+    res.status(statusCode).send(body);
   });
 
   app.post("/users", async (req, res) => {
@@ -39,7 +39,7 @@ const main = async () => {
       body: req.body,
     }); // Chama o método handle do controlador para criar um usuário
 
-    return res.status(statusCode).send(body); // Envia a resposta com o status code e o corpo retornados pelo controlador
+    res.status(statusCode).send(body); // Envia a resposta com o status code e o corpo retornados pelo controlador
   });
 
   app.patch("/users/:id", async (req, res) => {
@@ -53,17 +53,21 @@ const main = async () => {
       body: req.body,
     });
 
-    return res.status(statusCode).send(body);
+    res.status(statusCode).send(body);
   });
 
   app.delete("/users/:id", async (req, res) => {
     const mongoDeleteUserRepository = new MongoDeleteUserRepository(); // Criação do repositório para deletar um usuário
-    const deleteUserController = new DeleteUserController(mongoDeleteUserRepository); // Injeção de dependência do repositório no controlador
+    const deleteUserController = new DeleteUserController(
+      mongoDeleteUserRepository,
+    ); // Injeção de dependência do repositório no controlador
 
-    const { statusCode, body } = await deleteUserController.handle({ params: req.params }); 
+    const { statusCode, body } = await deleteUserController.handle({
+      params: req.params,
+    });
 
-    return res.status(statusCode).send(body);
-  })
+    res.status(statusCode).send(body);
+  });
 
   const port = process.env.PORT || 8080;
 
